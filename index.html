@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RIVAL — The neobank built for global citizens. Use your card anywhere, instantly." />
+    <title>RIVAL — Banking. Reimagined.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- ============== CURSOR GLOW ============== -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- ============== AMBIENT BACKGROUND ============== -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- ============== NAVIGATION ============== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+                    <path d="M8 32V8h12c5 0 8 3 8 7s-3 6-7 6l8 11h-5l-7-10h-5v10H8z" fill="url(#logoGrad)"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#10b981"/>
+                            <stop offset="100%" stop-color="#064e3b"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>RIVAL</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#cards">Cards</a></li>
+                <li><a href="#app">App</a></li>
+                <li><a href="#global">Global</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#trust">Trust</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn-ghost">Sign In</a>
+                <a href="#cta" class="btn-primary">Get Started</a>
+            </div>
+            <button class="nav-burger" id="navBurger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============== HERO ============== -->
+    <section class="hero" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content reveal">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Now live in 180+ countries</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Financial freedom,<br/>
+                    <span class="text-gradient">without borders.</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    RIVAL is the next-generation neobank built for the global citizen.
+                    Open an account in seconds, spend anywhere on Earth, and stay in
+                    full control — all from your pocket.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#cta" class="btn-primary btn-lg">
+                        <span>Get Started Free</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#app" class="btn-glass btn-lg">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+                        <span>Download App</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value" data-count="2.4">0</div>
+                        <div class="stat-suffix">M+</div>
+                        <div class="stat-label">Active users</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <div class="stat-value" data-count="180">0</div>
+                        <div class="stat-suffix">+</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <div class="stat-value" data-count="4.9">0</div>
+                        <div class="stat-suffix">★</div>
+                        <div class="stat-label">App rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="cards-stack" id="cardsStack">
+                    <!-- Card back -->
+                    <div class="hero-card hero-card--back" data-tilt>
+                        <div class="card-shine"></div>
+                        <div class="card-noise"></div>
+                        <div class="card-top">
+                            <div class="card-chip">
+                                <div class="chip-line"></div>
+                                <div class="chip-line"></div>
+                                <div class="chip-line"></div>
+                            </div>
+                            <div class="card-wave">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M8.5 14.5A4 4 0 0 0 12 8a4 4 0 0 0-3.5-3.5"/>
+                                    <path d="M12 18.5A8 8 0 0 0 19 12a8 8 0 0 0-7-7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-tier">VIRTUAL</div>
+                        <div class="card-number">•••• •••• •••• 4827</div>
+                        <div class="card-bottom">
+                            <div>
+                                <div class="card-label">Cardholder</div>
+                                <div class="card-name">A. MERCIER</div>
+                            </div>
+                            <div class="card-brand">RIVAL</div>
+                        </div>
+                    </div>
+
+                    <!-- Card middle -->
+                    <div class="hero-card hero-card--mid" data-tilt>
+                        <div class="card-shine"></div>
+                        <div class="card-noise"></div>
+                        <div class="card-top">
+                            <div class="card-chip card-chip--gold">
+                                <div class="chip-line"></div>
+                                <div class="chip-line"></div>
+                                <div class="chip-line"></div>
+                            </div>
+                            <div class="card-wave">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M8.5 14.5A4 4 0 0 0 12 8a4 4 0 0 0-3.5-3.5"/>
+                                    <path d="M12 18.5A8 8 0 0 0 19 12a8 8 0 0 0-7-7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-tier">PREMIUM</div>
+                        <div class="card-number">•••• •••• •••• 1392</div>
+                        <div class="card-bottom">
+                            <div>
+                                <div class="card-label">Cardholder</div>
+                                <div class="card-name">A. MERCIER</div>
+                            </div>
+                            <div class="card-brand">RIVAL</div>
+                        </div>
+                    </div>
+
+                    <!-- Card front (Metal) -->
+                    <div class="hero-card hero-card--front" data-tilt>
+                        <div class="card-shine"></div>
+                        <div class="card-noise"></div>
+                        <div class="card-top">
+                            <div class="card-chip card-chip--silver">
+                                <div class="chip-line"></div>
+                                <div class="chip-line"></div>
+                                <div class="chip-line"></div>
+                            </div>
+                            <div class="card-wave">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M8.5 14.5A4 4 0 0 0 12 8a4 4 0 0 0-3.5-3.5"/>
+                                    <path d="M12 18.5A8 8 0 0 0 19 12a8 8 0 0 0-7-7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-tier">METAL · INFINITE</div>
+                        <div class="card-number">•••• •••• •••• 0001</div>
+                        <div class="card-bottom">
+                            <div>
+                                <div class="card-label">Cardholder</div>
+                                <div class="card-name">A. MERCIER</div>
+                            </div>
+                            <div class="card-brand">RIVAL</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating badges -->
+                    <div class="float-badge float-badge-1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 7v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V7l-8-5z"/></svg>
+                        <div>
+                            <div class="badge-label">Encrypted</div>
+                            <div class="badge-value">256-bit</div>
+                        </div>
+                    </div>
+
+                    <div class="float-badge float-badge-2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        <div>
+                            <div class="badge-label">Instant</div>
+                            <div class="badge-value">0.3s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ============== TRUSTED BAR ============== -->
+    <section class="logos-bar">
+        <div class="container">
+            <p class="logos-label">Powered by industry-leading partners</p>
+            <div class="logos-track">
+                <div class="logos-row">
+                    <span>Visa</span>
+                    <span>Mastercard</span>
+                    <span>SWIFT</span>
+                    <span>Apple Pay</span>
+                    <span>Google Pay</span>
+                    <span>FDIC Insured</span>
+                    <span>Visa</span>
+                    <span>Mastercard</span>
+                    <span>SWIFT</span>
+                    <span>Apple Pay</span>
+                    <span>Google Pay</span>
+                    <span>FDIC Insured</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== CARD SHOWCASE ============== -->
+    <section class="showcase" id="cards">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <span class="tag-dot"></span>
+                    Cards
+                </div>
+                <h2 class="section-title">Designed for <span class="text-gradient">every life</span>.</h2>
+                <p class="section-subtitle">
+                    From featherlight virtual cards to anodized metal — choose the
+                    RIVAL card that fits the way you move through the world.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <article class="card-tier-item reveal" data-card="virtual">
+                    <div class="tier-card tier-card--virtual">
+                        <div class="tier-card-inner">
+                            <div class="tier-card-face tier-card-face--front">
+                                <div class="card-shine"></div>
+                                <div class="card-top">
+                                    <div class="card-chip"><div class="chip-line"></div><div class="chip-line"></div><div class="chip-line"></div></div>
+                                </div>
+                                <div class="card-tier">VIRTUAL · FREE</div>
+                                <div class="card-number">•••• 4827</div>
+                                <div class="card-brand">RIVAL</div>
+                            </div>
+                            <div class="tier-card-face tier-card-face--back">
+                                <div class="card-magstripe"></div>
+                                <div class="card-signature">
+                                    <div class="card-signature-pattern"></div>
+                                    <div class="card-cvv"><span>CVV</span><strong>482</strong></div>
+                                </div>
+                                <p class="card-back-text">Property of RIVAL Bank, Inc. Lost it? Freeze in one tap.</p>
+                                <div class="card-back-bottom">
+                                    <span class="card-back-tier">VIRTUAL</span>
+                                    <span class="card-back-brand">RIVAL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tier-info">
+                        <h3>Virtual</h3>
+                        <p>Generate a card in 8 seconds. Spend online instantly with disposable numbers and one-tap freezing.</p>
+                        <div class="tier-fee">$0<span>/month</span></div>
+                    </div>
+                </article>
+
+                <article class="card-tier-item reveal" data-card="premium">
+                    <div class="tier-card tier-card--premium">
+                        <div class="tier-card-inner">
+                            <div class="tier-card-face tier-card-face--front">
+                                <div class="card-shine"></div>
+                                <div class="card-top">
+                                    <div class="card-chip card-chip--gold"><div class="chip-line"></div><div class="chip-line"></div><div class="chip-line"></div></div>
+                                </div>
+                                <div class="card-tier">PREMIUM</div>
+                                <div class="card-number">•••• 1392</div>
+                                <div class="card-brand">RIVAL</div>
+                            </div>
+                            <div class="tier-card-face tier-card-face--back">
+                                <div class="card-magstripe"></div>
+                                <div class="card-signature">
+                                    <div class="card-signature-pattern"></div>
+                                    <div class="card-cvv"><span>CVV</span><strong>139</strong></div>
+                                </div>
+                                <p class="card-back-text">Property of RIVAL Bank, Inc. Lost it? Freeze in one tap.</p>
+                                <div class="card-back-bottom">
+                                    <span class="card-back-tier">PREMIUM</span>
+                                    <span class="card-back-brand">RIVAL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tier-info">
+                        <h3>Premium</h3>
+                        <p>Travel insurance, lounge access, 1.5% cashback worldwide and zero foreign transaction fees.</p>
+                        <div class="tier-fee">$9<span>/month</span></div>
+                    </div>
+                </article>
+
+                <article class="card-tier-item card-tier-item--featured reveal" data-card="metal">
+                    <div class="tier-badge">Most popular</div>
+                    <div class="tier-card tier-card--metal">
+                        <div class="tier-card-inner">
+                            <div class="tier-card-face tier-card-face--front">
+                                <div class="card-shine"></div>
+                                <div class="card-noise"></div>
+                                <div class="card-top">
+                                    <div class="card-chip card-chip--silver"><div class="chip-line"></div><div class="chip-line"></div><div class="chip-line"></div></div>
+                                </div>
+                                <div class="card-tier">METAL · INFINITE</div>
+                                <div class="card-number">•••• 0001</div>
+                                <div class="card-brand">RIVAL</div>
+                            </div>
+                            <div class="tier-card-face tier-card-face--back">
+                                <div class="card-magstripe"></div>
+                                <div class="card-signature">
+                                    <div class="card-signature-pattern"></div>
+                                    <div class="card-cvv"><span>CVV</span><strong>001</strong></div>
+                                </div>
+                                <p class="card-back-text">Property of RIVAL Bank, Inc. Lost it? Freeze in one tap.</p>
+                                <div class="card-back-bottom">
+                                    <span class="card-back-tier">METAL · INFINITE</span>
+                                    <span class="card-back-brand">RIVAL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tier-info">
+                        <h3>Metal</h3>
+                        <p>18g of precision-cut steel. Concierge, unlimited transfers, 3% cashback and an unmistakable signature.</p>
+                        <div class="tier-fee">$24<span>/month</span></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== MOBILE APP ============== -->
+    <section class="app-section" id="app">
+        <div class="container app-container">
+            <div class="app-content reveal">
+                <div class="section-tag">
+                    <span class="tag-dot"></span>
+                    Mobile App
+                </div>
+                <h2 class="section-title">Your bank, <span class="text-gradient">in your hand</span>.</h2>
+                <p class="section-subtitle">
+                    A beautifully simple interface that turns money management into
+                    something you actually look forward to. Real-time control over
+                    every move.
+                </p>
+
+                <ul class="app-features">
+                    <li>
+                        <div class="feat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z" opacity=".3"/><path d="M3 9h18M9 21V9"/></svg>
+                        </div>
+                        <div>
+                            <strong>Live dashboard</strong>
+                            <span>Track balance, spending and saving goals at a glance.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+                        </div>
+                        <div>
+                            <strong>Smart analytics</strong>
+                            <span>Auto-categorized spend with insights that actually help.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 17h5l-1.4-1.4A7 7 0 0 0 19 11V8a7 7 0 0 0-14 0v3a7 7 0 0 0 .4 4.6L4 17h5m6 0a3 3 0 1 1-6 0"/></svg>
+                        </div>
+                        <div>
+                            <strong>Real-time notifications</strong>
+                            <span>Every transaction, the moment it happens. Nothing slips through.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <a href="#cta" class="btn-primary btn-lg">
+                    <span>Try the app</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+
+            <div class="app-visual reveal">
+                <div class="phone-glow"></div>
+
+                <div class="phone" data-parallax="0.05">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="screen-top">
+                            <span>9:41</span>
+                            <div class="screen-icons">
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </div>
+                        </div>
+
+                        <div class="screen-greet">
+                            <div class="greet-text">
+                                <p class="greet-hi">Hi, Alice</p>
+                                <p class="greet-sub">Welcome back</p>
+                            </div>
+                            <div class="greet-avatar"></div>
+                        </div>
+
+                        <div class="balance-card">
+                            <span class="balance-label">Total balance</span>
+                            <h3 class="balance-amount">$ 24,386<span>.91</span></h3>
+                            <div class="balance-trend">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l5-5 4 4 5-7"/><path d="M14 5h7v7"/></svg>
+                                <span>+$1,240 this month</span>
+                            </div>
+                            <div class="balance-actions">
+                                <button>Send</button>
+                                <button>Top up</button>
+                                <button>Pay</button>
+                            </div>
+                        </div>
+
+                        <div class="screen-section-label">
+                            <span>Recent activity</span>
+                            <span>See all</span>
+                        </div>
+
+                        <ul class="tx-list">
+                            <li class="tx-item">
+                                <div class="tx-icon tx-icon--g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/></svg></div>
+                                <div class="tx-info">
+                                    <p>Apple</p>
+                                    <span>Subscriptions · 11:24</span>
+                                </div>
+                                <div class="tx-amount">-$9.99</div>
+                            </li>
+                            <li class="tx-item">
+                                <div class="tx-icon tx-icon--p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+                                <div class="tx-info">
+                                    <p>Salary · Acme Inc.</p>
+                                    <span>Income · 09:00</span>
+                                </div>
+                                <div class="tx-amount tx-positive">+$4,820.00</div>
+                            </li>
+                            <li class="tx-item">
+                                <div class="tx-icon tx-icon--o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14"/></svg></div>
+                                <div class="tx-info">
+                                    <p>Whole Foods</p>
+                                    <span>Groceries · Yesterday</span>
+                                </div>
+                                <div class="tx-amount">-$62.40</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="float-pill float-pill-1">
+                    <span class="pill-dot"></span>
+                    Apple · -$9.99
+                </div>
+                <div class="float-pill float-pill-2">
+                    <span class="pill-dot pill-dot--green"></span>
+                    Salary received
+                </div>
+                <div class="float-pill float-pill-3">
+                    Spending -12% this week
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== GLOBAL ACCESS ============== -->
+    <section class="global-section" id="global">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <span class="tag-dot"></span>
+                    Global Access
+                </div>
+                <h2 class="section-title">Use your card <span class="text-gradient">anywhere</span>.<br/>Anytime.</h2>
+                <p class="section-subtitle">
+                    From Tokyo to São Paulo. From a corner café to a boutique in
+                    Marrakech. RIVAL works wherever you do — at the real exchange rate.
+                </p>
+            </div>
+
+            <div class="globe-wrapper reveal">
+                <div class="globe-glow"></div>
+
+                <svg class="globe-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="globeBg" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#022c22" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+                            <stop offset="50%" stop-color="#34d399" stop-opacity="1"/>
+                            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+
+                    <circle cx="400" cy="250" r="240" fill="url(#globeBg)"/>
+
+                    <!-- Latitudes -->
+                    <ellipse cx="400" cy="250" rx="240" ry="240" fill="none" stroke="rgba(52,211,153,0.15)" stroke-width="1"/>
+                    <ellipse cx="400" cy="250" rx="240" ry="80" fill="none" stroke="rgba(52,211,153,0.18)" stroke-width="1"/>
+                    <ellipse cx="400" cy="250" rx="240" ry="160" fill="none" stroke="rgba(52,211,153,0.12)" stroke-width="1"/>
+                    <ellipse cx="400" cy="250" rx="240" ry="220" fill="none" stroke="rgba(52,211,153,0.1)" stroke-width="1"/>
+                    <!-- Longitudes -->
+                    <ellipse cx="400" cy="250" rx="80" ry="240" fill="none" stroke="rgba(52,211,153,0.18)" stroke-width="1"/>
+                    <ellipse cx="400" cy="250" rx="160" ry="240" fill="none" stroke="rgba(52,211,153,0.12)" stroke-width="1"/>
+                    <ellipse cx="400" cy="250" rx="220" ry="240" fill="none" stroke="rgba(52,211,153,0.1)" stroke-width="1"/>
+
+                    <!-- Connection arcs -->
+                    <path class="arc arc-1" d="M 230 180 Q 350 60 520 200" fill="none" stroke="url(#lineGrad)" stroke-width="2"/>
+                    <path class="arc arc-2" d="M 300 320 Q 420 200 600 280" fill="none" stroke="url(#lineGrad)" stroke-width="2"/>
+                    <path class="arc arc-3" d="M 240 290 Q 380 380 540 330" fill="none" stroke="url(#lineGrad)" stroke-width="2"/>
+                    <path class="arc arc-4" d="M 350 150 Q 480 80 580 220" fill="none" stroke="url(#lineGrad)" stroke-width="2"/>
+
+                    <!-- Connection nodes -->
+                    <g class="node">
+                        <circle cx="230" cy="180" r="5" fill="#34d399"/>
+                        <circle cx="230" cy="180" r="5" fill="#34d399" class="node-pulse"/>
+                    </g>
+                    <g class="node">
+                        <circle cx="520" cy="200" r="5" fill="#34d399"/>
+                        <circle cx="520" cy="200" r="5" fill="#34d399" class="node-pulse"/>
+                    </g>
+                    <g class="node">
+                        <circle cx="300" cy="320" r="5" fill="#34d399"/>
+                        <circle cx="300" cy="320" r="5" fill="#34d399" class="node-pulse"/>
+                    </g>
+                    <g class="node">
+                        <circle cx="600" cy="280" r="5" fill="#34d399"/>
+                        <circle cx="600" cy="280" r="5" fill="#34d399" class="node-pulse"/>
+                    </g>
+                    <g class="node">
+                        <circle cx="240" cy="290" r="5" fill="#34d399"/>
+                        <circle cx="240" cy="290" r="5" fill="#34d399" class="node-pulse"/>
+                    </g>
+                    <g class="node">
+                        <circle cx="540" cy="330" r="5" fill="#34d399"/>
+                        <circle cx="540" cy="330" r="5" fill="#34d399" class="node-pulse"/>
+                    </g>
+                    <g class="node">
+                        <circle cx="350" cy="150" r="5" fill="#34d399"/>
+                        <circle cx="350" cy="150" r="5" fill="#34d399" class="node-pulse"/>
+                    </g>
+                    <g class="node">
+                        <circle cx="580" cy="220" r="5" fill="#34d399"/>
+                        <circle cx="580" cy="220" r="5" fill="#34d399" class="node-pulse"/>
+                    </g>
+                </svg>
+
+                <div class="globe-pin globe-pin-1">
+                    <span class="pin-flag">🇺🇸</span>
+                    <span class="pin-city">New York</span>
+                </div>
+                <div class="globe-pin globe-pin-2">
+                    <span class="pin-flag">🇫🇷</span>
+                    <span class="pin-city">Paris</span>
+                </div>
+                <div class="globe-pin globe-pin-3">
+                    <span class="pin-flag">🇯🇵</span>
+                    <span class="pin-city">Tokyo</span>
+                </div>
+                <div class="globe-pin globe-pin-4">
+                    <span class="pin-flag">🇸🇬</span>
+                    <span class="pin-city">Singapore</span>
+                </div>
+                <div class="globe-pin globe-pin-5">
+                    <span class="pin-flag">🇧🇷</span>
+                    <span class="pin-city">São Paulo</span>
+                </div>
+            </div>
+
+            <div class="global-stats reveal">
+                <div class="g-stat">
+                    <h4>180+</h4>
+                    <p>Countries supported</p>
+                </div>
+                <div class="g-stat">
+                    <h4>32</h4>
+                    <p>Currencies, real rate</p>
+                </div>
+                <div class="g-stat">
+                    <h4>0%</h4>
+                    <p>Foreign transaction fees</p>
+                </div>
+                <div class="g-stat">
+                    <h4>24/7</h4>
+                    <p>In-app support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== FEATURES ============== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <span class="tag-dot"></span>
+                    Features
+                </div>
+                <h2 class="section-title">Built to feel <span class="text-gradient">effortless</span>.</h2>
+                <p class="section-subtitle">
+                    Every detail tuned for speed, safety and clarity. The kind of
+                    banking that disappears into your day.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <article class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 11h20M6 16h4"/></svg>
+                    </div>
+                    <h3>Instant card creation</h3>
+                    <p>Generate a virtual card in 8 seconds. Use it before your coffee gets cold.</p>
+                    <div class="feature-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L4 7v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V7l-8-5z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3>Secure payments</h3>
+                    <p>End-to-end encryption, biometric unlock, and instant freeze from anywhere.</p>
+                    <div class="feature-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 17h5l-1.4-1.4A7 7 0 0 0 19 11V8a7 7 0 0 0-14 0v3a7 7 0 0 0 .4 4.6L4 17h5m6 0a3 3 0 1 1-6 0"/></svg>
+                    </div>
+                    <h3>Real-time notifications</h3>
+                    <p>Every transaction, the moment it happens. Nothing slips through the cracks.</p>
+                    <div class="feature-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                    </div>
+                    <h3>Multi-currency</h3>
+                    <p>Hold and swap 32 currencies at the real exchange rate. Travel without surprises.</p>
+                    <div class="feature-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+                    </div>
+                    <h3>Smart analytics</h3>
+                    <p>Auto-categorized spend, monthly insights and goals that adapt to your life.</p>
+                    <div class="feature-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/><path d="M2 7l10 5 10-5-10-5-10 5z"/></svg>
+                    </div>
+                    <h3>Saving vaults</h3>
+                    <p>Round-up, scheduled and goal-based savings — earn while you spend.</p>
+                    <div class="feature-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== TRUST / TESTIMONIALS ============== -->
+    <section class="trust" id="trust">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <span class="tag-dot"></span>
+                    Loved worldwide
+                </div>
+                <h2 class="section-title">Trusted by <span class="text-gradient">2.4 million</span> people.</h2>
+                <p class="section-subtitle">
+                    Quietly powering everyday life — from freelancers in Berlin to
+                    families in Lagos.
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+                <article class="testimonial reveal">
+                    <div class="t-stars">★★★★★</div>
+                    <p>“RIVAL replaced four banking apps. Currency switching is instant and the metal card looks insane in person.”</p>
+                    <div class="t-author">
+                        <div class="t-avatar t-avatar-1"></div>
+                        <div>
+                            <strong>Sofia Andersson</strong>
+                            <span>Product designer · Stockholm</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="testimonial testimonial--featured reveal">
+                    <div class="t-stars">★★★★★</div>
+                    <p>“As a digital nomad I've tried everything. RIVAL is the first that just works in every country I land in. No drama.”</p>
+                    <div class="t-author">
+                        <div class="t-avatar t-avatar-2"></div>
+                        <div>
+                            <strong>Marcus Tan</strong>
+                            <span>Founder · Singapore</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="testimonial reveal">
+                    <div class="t-stars">★★★★★</div>
+                    <p>“The notifications are a game changer. I see exactly where every euro goes — without opening the app on purpose.”</p>
+                    <div class="t-author">
+                        <div class="t-avatar t-avatar-3"></div>
+                        <div>
+                            <strong>Élise Moreau</strong>
+                            <span>Architect · Paris</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="trust-bar reveal">
+                <div class="trust-item">
+                    <strong>4.9/5</strong>
+                    <span>App Store · 280k reviews</span>
+                </div>
+                <div class="trust-item">
+                    <strong>SOC 2</strong>
+                    <span>Type II certified</span>
+                </div>
+                <div class="trust-item">
+                    <strong>FDIC</strong>
+                    <span>Insured up to $250k</span>
+                </div>
+                <div class="trust-item">
+                    <strong>ISO 27001</strong>
+                    <span>Security standard</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== FINAL CTA ============== -->
+    <section class="final-cta" id="cta">
+        <div class="container">
+            <div class="cta-card reveal">
+                <div class="cta-glow"></div>
+                <div class="cta-content">
+                    <h2>Banking, finally, <span class="text-gradient">on your terms</span>.</h2>
+                    <p>Open your RIVAL account in under 2 minutes. No paperwork. No fees. No borders.</p>
+                    <div class="cta-actions">
+                        <a href="#" class="btn-primary btn-lg">
+                            <span>Get Started — It's Free</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                        <a href="#" class="btn-glass btn-lg">
+                            <span>Talk to sales</span>
+                        </a>
+                    </div>
+                    <p class="cta-fine">No credit check · Free virtual card · Cancel anytime</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== FOOTER ============== -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo">
+                    <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+                        <path d="M8 32V8h12c5 0 8 3 8 7s-3 6-7 6l8 11h-5l-7-10h-5v10H8z" fill="url(#logoGrad2)"/>
+                        <defs>
+                            <linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#10b981"/>
+                                <stop offset="100%" stop-color="#064e3b"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>RIVAL</span>
+                </a>
+                <p>Banking, reimagined for citizens of the world.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37a4 4 0 1 1-7.92 1.18 4 4 0 0 1 7.92-1.18zM17.5 6.5h.01"/></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.37V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.36-1.85c3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="#">Cards</a>
+                    <a href="#">Mobile app</a>
+                    <a href="#">Savings</a>
+                    <a href="#">Crypto</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">Help center</a>
+                    <a href="#">Security</a>
+                    <a href="#">Legal</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>© 2026 RIVAL Bank, Inc. All rights reserved.</p>
+            <p>Made with care, for the world.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
